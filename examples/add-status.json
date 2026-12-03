@@ -1,0 +1,8 @@
+{
+  "id": "add-normalized-loan-status",
+  "sql": "add-status.sql",
+  "assertions": [
+    {"label": "No loan dropped", "query": "SELECT count(*) = 3 FROM loans"},
+    {"label": "Returned loans were backfilled", "query": "SELECT count(*) = 0 FROM loans WHERE legacy_state = 'returned' AND status <> 'closed'"}
+  ]
+}
